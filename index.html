@@ -648,7 +648,7 @@
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0;
-    animation: dgcHeroFade 32s linear infinite;
+    animation: dgcHeroFade 24s linear infinite;
 }
 
 #home .dgc-hero-slide:nth-child(1) {
@@ -658,17 +658,17 @@
 
 #home .dgc-hero-slide:nth-child(2) {
     background-image: url("images/hole5-5.webp");
-    animation-delay: -24s;
+    animation-delay: -18s;
 }
 
 #home .dgc-hero-slide:nth-child(3) {
     background-image: url("images/club.webp");
-    animation-delay: -16s;
+    animation-delay: -12s;
 }
 
 #home .dgc-hero-slide:nth-child(4) {
     background-image: url("images/hole12-12.webp");
-    animation-delay: -8s;
+    animation-delay: -6s;
 }
 
 @keyframes dgcHeroFade {
@@ -721,7 +721,7 @@
 }
 
 #home:has(#dgc-pause-fade:checked) .dgc-hero-slide {
-    animation-play-state: paused;
+    animation-play-state: paused !important;
 }
 
 @media (max-width: 640px) {
@@ -750,6 +750,123 @@
         display: none;
     }
 }
+</style>
+<style id="dgc-mobile-v2">
+
+#home.hero-bg {
+    flex-direction: column;
+}
+
+#home .dgc-photo-controls {
+    position: relative;
+    z-index: 5;
+    margin: 1.25rem auto 0;
+    text-align: center;
+}
+
+#dgc-photo-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid rgba(197,163,103,.65);
+    background: rgba(13,23,18,.82);
+    color: #C5A367;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    cursor: pointer;
+}
+
+#dgc-photo-toggle:hover {
+    background: #C5A367;
+    color: #132419;
+}
+
+#dgc-photo-toggle:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+#home.dgc-paused .dgc-hero-slide {
+    animation-play-state: paused !important;
+}
+
+#home.dgc-playing .dgc-hero-slide {
+    animation: dgcHeroFade 24s linear infinite;
+}
+
+#home.dgc-playing .dgc-hero-slide:nth-child(1) {
+    animation-delay: 0s;
+}
+
+#home.dgc-playing .dgc-hero-slide:nth-child(2) {
+    animation-delay: -18s;
+}
+
+#home.dgc-playing .dgc-hero-slide:nth-child(3) {
+    animation-delay: -12s;
+}
+
+#home.dgc-playing .dgc-hero-slide:nth-child(4) {
+    animation-delay: -6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #home:not(.dgc-playing) .dgc-hero-slide {
+        animation: none;
+        opacity: 0;
+    }
+
+    #home:not(.dgc-playing) .dgc-hero-slide:first-child {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #home.hero-bg {
+        height: auto !important;
+        min-height: 70vh !important;
+        min-height: 70svh !important;
+        padding: 3rem 1rem 2rem !important;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    #home > .max-w-4xl {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 .5rem;
+    }
+
+    #home.hero-bg h1 {
+        font-size: clamp(2.3rem, 10vw, 3.4rem) !important;
+        line-height: 1.02 !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    #home > .max-w-4xl > p:first-child {
+        top: 0 !important;
+        margin-bottom: 1.25rem !important;
+        letter-spacing: .3em;
+    }
+
+    #home .dgc-hero-slide {
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        will-change: opacity;
+    }
+
+    #home .dgc-photo-controls {
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+}
+
 </style>
 </head>
 
@@ -860,10 +977,7 @@
 
         <div class="dgc-hero-shade" aria-hidden="true"></div>
 
-        <label class="dgc-fade-control">
-            <input type="checkbox" id="dgc-pause-fade">
-            Pause photographs
-        </label>
+
 
         <div class="max-w-4xl px-4">
 
@@ -895,6 +1009,11 @@
 
             </div>
 
+        </div>
+            <div class="dgc-photo-controls">
+            <button type="button" id="dgc-photo-toggle">
+                Play Photographs
+            </button>
         </div>
     </header>
     <!-- DUDLEY HERITAGE -->
@@ -1385,6 +1504,54 @@
 
     </script>
 <script src="/kitchen-status.js" defer></script>
+<script id="dgc-photo-controller">
+(function () {
+    const hero = document.getElementById("home");
+    const button = document.getElementById("dgc-photo-toggle");
+
+    if (!hero || !button) return;
+
+    const motion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let playing = !motion.matches;
+    let started = playing;
+
+    function update() {
+        hero.classList.toggle("dgc-playing", started);
+        hero.classList.toggle("dgc-paused", !playing);
+
+        button.textContent = playing
+            ? "Pause Photographs"
+            : started
+                ? "Resume Photographs"
+                : "Play Photographs";
+    }
+
+    button.addEventListener("click", function () {
+        playing = !playing;
+
+        if (playing) started = true;
+
+        update();
+    });
+
+    function motionChanged(event) {
+        playing = !event.matches;
+        started = playing;
+        update();
+    }
+
+    if (motion.addEventListener) {
+        motion.addEventListener("change", motionChanged);
+    } else if (motion.addListener) {
+        motion.addListener(motionChanged);
+    }
+
+    update();
+})();
+</script>
 </body>
 
 </html>
