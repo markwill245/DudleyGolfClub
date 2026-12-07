@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Dudley Golf Club's centenary heritage magazine, celebrating 1893 to 1993.">
+<title>A Century of Golf | Dudley Golf Club</title>
+
+<style>
+:root {
+    --gold: #d9b975;
+    --cream: #f5efe2;
+    --green: #102b23;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--green);
+    color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 100px 24px 80px;
+}
+
+.backgrounds {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: fade 32s infinite;
+}
+
+.slide:nth-child(1) {
+    background-image: url("images/old-dudley-course.webp");
+    animation-delay: 0s;
+}
+
+.slide:nth-child(2) {
+    background-image: url("images/club.webp");
+    animation-delay: 8s;
+}
+
+.slide:nth-child(3) {
+    background-image: url("images/hole12-view3.webp");
+    animation-delay: 16s;
+}
+
+.slide:nth-child(4) {
+    background-image: url("images/hole5-5.webp");
+    animation-delay: 24s;
+}
+
+@keyframes fade {
+    0% { opacity: 0; transform: scale(1); }
+    6% { opacity: 1; }
+    25% { opacity: 1; }
+    31% { opacity: 0; transform: scale(1.06); }
+    100% { opacity: 0; }
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+        180deg,
+        rgba(5,19,15,.60),
+        rgba(5,19,15,.48) 40%,
+        rgba(5,19,15,.92)
+    );
+}
+
+.frame {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(217,185,117,.45);
+    pointer-events: none;
+}
+
+.back {
+    position: absolute;
+    top: 38px;
+    left: 38px;
+    color: var(--cream);
+    text-decoration: none;
+    font: 12px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.content {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+    text-shadow: 0 3px 18px rgba(0,0,0,.65);
+}
+
+.eyebrow {
+    font: 12px Arial, sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.crest {
+    width: 150px;
+    max-width: 38vw;
+    margin: 30px auto 18px;
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,.5));
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 110px);
+    font-weight: normal;
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.years {
+    color: var(--gold);
+    font-size: clamp(30px, 5vw, 58px);
+    letter-spacing: 8px;
+}
+
+.rule {
+    width: 140px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.subtitle {
+    font-size: clamp(20px, 3vw, 30px);
+    font-style: italic;
+}
+
+.description {
+    max-width: 620px;
+    margin: 22px auto 35px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.button {
+    display: inline-block;
+    padding: 18px 28px;
+    border: 1px solid var(--gold);
+    color: #102b23;
+    background: var(--gold);
+    text-decoration: none;
+    font: bold 12px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: none;
+    transition: background .3s, color .3s;
+}
+
+.button.secondary {
+    color: var(--cream);
+    background: rgba(0,0,0,.25);
+}
+
+.button:hover {
+    background: var(--cream);
+    color: var(--green);
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+.pause {
+    position: absolute;
+    bottom: 30px;
+    right: 35px;
+    border: 1px solid var(--gold);
+    background: rgba(0,0,0,.5);
+    color: var(--cream);
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+.paused .slide {
+    animation-play-state: paused;
+}
+
+.footer {
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--gold);
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .frame { inset: 9px; }
+    .back { top: 25px; left: 24px; }
+    .eyebrow { letter-spacing: 3px; }
+    .crest { width: 115px; }
+    .years { letter-spacing: 4px; }
+    .description { font-size: 16px; }
+    .actions { flex-direction: column; }
+    .hero { padding-bottom: 100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide { animation: none; }
+    .slide:first-child { opacity: 1; }
+    .pause { display: none; }
+    .button { transition: none; }
+}
+</style>
+</head>
+
+<body>
+<main class="hero" id="heritageHero">
+    <div class="backgrounds" aria-hidden="true">
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+    </div>
+
+    <div class="frame" aria-hidden="true"></div>
+
+    <a class="back" href="index.html">
+        &larr; Club Website
+    </a>
+
+    <div class="content">
+        <div class="eyebrow">
+            Dudley Golf Club &middot; Digital Museum
+        </div>
+
+        <img class="crest"
+             src="images/dudley-crest-blue-gold.webp"
+             alt="Dudley Golf Club crest">
+
+        <h1>A Century of Golf</h1>
+
+        <div class="years">1893 &ndash; 1993</div>
+
+        <div class="rule"></div>
+
+        <div class="subtitle">
+            The Centenary Heritage Edition
+        </div>
+
+        <p class="description">
+            A hundred years of history, tradition,
+            friendship and sporting achievement.
+            Discover the people, the course and the stories
+            that shaped Dudley Golf Club.
+        </p>
+
+        <div class="actions">
+            <a class="button"
+               href="heritage/Dudley-Centenary-Heritage-Edition.pdf"
+               target="_blank" rel="noopener">
+                Read the Centenary Magazine
+            </a>
+
+            <a class="button secondary"
+               href="heritage/Dudley-Centenary-Heritage-Edition.pdf"
+               download>
+                Download PDF
+            </a>
+        </div>
+    </div>
+
+    <button class="pause" id="pauseSlides" type="button">
+        Pause photographs
+    </button>
+</main>
+
+<footer class="footer">
+    Preserving our past &middot; Celebrating our heritage
+    &middot; Founded 1893
+</footer>
+
+<script>
+const hero = document.getElementById("heritageHero");
+const pause = document.getElementById("pauseSlides");
+
+pause.addEventListener("click", function () {
+    const paused = hero.classList.toggle("paused");
+    pause.textContent = paused
+        ? "Play photographs"
+        : "Pause photographs";
+});
+</script>
+</body>
+</html>
