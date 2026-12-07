@@ -626,6 +626,131 @@
 
 
 </style>
+<style id="dgc-homepage-fade">
+#home.hero-bg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #132419 !important;
+}
+
+#home .dgc-hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+}
+
+#home .dgc-hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: dgcHeroFade 32s linear infinite;
+}
+
+#home .dgc-hero-slide:nth-child(1) {
+    background-image: url("images/hole12-view3.webp");
+    animation-delay: 0s;
+}
+
+#home .dgc-hero-slide:nth-child(2) {
+    background-image: url("images/hole5-5.webp");
+    animation-delay: -24s;
+}
+
+#home .dgc-hero-slide:nth-child(3) {
+    background-image: url("images/club.webp");
+    animation-delay: -16s;
+}
+
+#home .dgc-hero-slide:nth-child(4) {
+    background-image: url("images/hole12-12.webp");
+    animation-delay: -8s;
+}
+
+@keyframes dgcHeroFade {
+    0%   { opacity: 1; }
+    25%  { opacity: 1; }
+    32%  { opacity: 0; }
+    93%  { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+#home .dgc-hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(8,20,14,.30),
+        rgba(8,20,14,.46) 50%,
+        rgba(8,20,14,.66)
+    );
+}
+
+#home > .max-w-4xl {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 3px 20px rgba(0,0,0,.65);
+}
+
+#home .dgc-fade-control {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba(197,163,103,.65);
+    background: rgba(13,23,18,.65);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+#home .dgc-fade-control:focus-within {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+#home:has(#dgc-pause-fade:checked) .dgc-hero-slide {
+    animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+    #home .dgc-fade-control {
+        bottom: 12px;
+        right: 12px;
+        width: auto;
+    }
+
+    #home .dgc-hero-slide {
+        background-position: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home .dgc-hero-slide {
+        animation: none;
+        opacity: 0;
+    }
+
+    #home .dgc-hero-slide:first-child {
+        opacity: 1;
+    }
+
+    #home .dgc-fade-control {
+        display: none;
+    }
+}
+</style>
 </head>
 
 <body class="bg-[#132419] text-white antialiased m-0 p-0">
@@ -724,6 +849,22 @@
     </nav>
 
     <header id="home" class="hero-bg h-[70vh] flex items-center justify-center text-center text-white">
+
+        <!-- DGC ANIMATED HOMEPAGE PHOTOGRAPHS -->
+        <div class="dgc-hero-slides" aria-hidden="true">
+            <div class="dgc-hero-slide"></div>
+            <div class="dgc-hero-slide"></div>
+            <div class="dgc-hero-slide"></div>
+            <div class="dgc-hero-slide"></div>
+        </div>
+
+        <div class="dgc-hero-shade" aria-hidden="true"></div>
+
+        <label class="dgc-fade-control">
+            <input type="checkbox" id="dgc-pause-fade">
+            Pause photographs
+        </label>
+
         <div class="max-w-4xl px-4">
 
             <p class="text-[10px] md:text-sm tracking-[0.4em] uppercase opacity-80 font-light mb-4" style="position:relative;top:12px;">
