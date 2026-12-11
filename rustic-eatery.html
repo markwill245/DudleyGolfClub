@@ -330,56 +330,173 @@
       }
     }
 </style>
+<style id="dgc-standard-header-styles">
+    .serif {
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    .bg-forest-dark {
+        background-color: #0b1610;
+    }
+
+    .nav-blur {
+        background: rgba(19,36,25,0.98);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    #menu-btn div {
+        display: block !important;
+        width: 24px !important;
+        height: 2px !important;
+        background-color: #C5A367 !important;
+        opacity: 1 !important;
+    }
+
+    #nav-links {
+        will-change: transform;
+        overflow-y: auto;
+    }
+
+    #nav-links a {
+        position: relative;
+    }
+
+    #nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--gold);
+        transition: 0.3s ease;
+    }
+
+    #nav-links a:hover::after {
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        nav.nav-blur {
+            background-color: #132419 !important;
+            backdrop-filter: none !important;
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+
+        #nav-links {
+            background-color: #132419 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        nav.nav-blur > div.hidden.xl\:flex {
+            display: flex !important;
+        }
+
+        nav.nav-blur > div.hidden.xl\:flex.justify-center {
+            font-size: 13px;
+        }
+
+        #menu-btn,
+        #nav-links {
+            display: none !important;
+        }
+    }
+</style>
 </head>
 <body>
-  <header class="dudley-header">
-  <div class="dudley-topbar">
-    <span>DUDLEY GOLF CLUB · EST. 1893</span>
-    <span>THE RUSTIC EATERY</span>
-  </div>
-
-  <div class="dudley-nav">
-    <a class="dudley-logo" href="/">
-      <span>DUDLEY</span>
-      <small>GOLF CLUB EST. 1893</small>
-    </a>
-
-    <nav class="dudley-desktop" aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/course">Course Guide</a>
-      <a href="/the-gauntlet">The Gauntlet</a>
-      <a href="/history">History</a>
-      <a href="/digital-museum">Digital Museum</a>
-      <a href="/hospitality">Hospitality &amp; Events</a>
-      <a href="/pro-shop">Pro Shop</a>
-      <a href="/visitors">Visitors</a>
-      <a href="/membership">Membership</a>
-    </nav>
-
-    <div class="dudley-member-links">
-      <a href="members-login.html" target="_blank" rel="noopener">Members iGolf</a>
-      <a href="login.html">Members Portal</a>
+  <!-- TOP BAR -->
+    <div
+        class="bg-forest-dark text-white/70 py-2 px-8 flex justify-between items-center text-[10px] tracking-[0.2em] uppercase border-b border-white/5">
+        <div id="live-clock">Loading...</div>
+        <div class="flex gap-6">
+            <span id="weather">Dudley: --&deg;C</span>
+            <span>Course Status: <span id="course-status" class="font-bold uppercase">STATUS UNKNOWN</span></span>
+        </div>
     </div>
 
-    <button class="dudley-menu-button" type="button"
-            aria-label="Open navigation" aria-controls="dudley-mobile"
-            aria-expanded="false" onclick="toggleDudleyMenu(this)">☰</button>
-  </div>
+    <!-- NAV -->
+    <nav
+        class="w-full z-[60] px-8 py-4 flex justify-between items-center text-white nav-blur border-b border-white/10 relative">
 
-  <nav id="dudley-mobile" class="dudley-mobile" aria-label="Mobile navigation" hidden>
-    <a href="/">Home</a>
-    <a href="/course">Course Guide</a>
-    <a href="/the-gauntlet">The Gauntlet</a>
-    <a href="/history">History</a>
-    <a href="/digital-museum">Digital Museum</a>
-    <a href="/hospitality">Hospitality &amp; Events</a>
-    <a href="/pro-shop">Pro Shop</a>
-    <a href="/visitors">Visitors</a>
-    <a href="/membership">Membership</a>
-    <a href="members-login.html">Members iGolf</a>
-    <a href="login.html">Members Portal</a>
-  </nav>
-</header>
+        <!-- LOGO -->
+        <a href="/" class="flex flex-col z-[100]">
+            <span class="serif text-2xl">DUDLEY</span>
+            <span class="text-[8px] uppercase text-[#C5A367]">Golf Club Est. 1893</span>
+        </a>
+
+        <!-- DESKTOP MENU -->
+        <div class="hidden xl:flex justify-center gap-6 text-[12px] uppercase tracking-widest">
+            <a href="/">Home</a>
+            <a href="/course">Course Guide</a>
+            <a href="/the-gauntlet">The Gauntlet</a>
+            <a href="/history">History</a>
+            <a href="/digital-museum">Digital Museum</a>
+            <a href="/hospitality">Hospitality & Events</a>
+            <a href="/rustic-eatery">Rustic Eatery</a>
+            <a href="/pro-shop">Pro Shop</a>
+            <a href="/visitors">Visitors</a>
+            <a href="/membership">Membership</a>
+        </div>
+
+        <!-- DESKTOP RIGHT BUTTONS -->
+        <div class="hidden xl:flex items-center gap-4 relative z-[200]">
+
+            <a href="members-login.html" target="_blank"
+                class="border border-[#C5A367] text-[#C5A367] px-4 py-2 text-[10px] uppercase tracking-widest font-bold hover:bg-[#C5A367] hover:text-white transition">
+                Members iGolf
+            </a>
+
+            <a href="login.html"
+                class="border border-[#C5A367] text-[#C5A367] px-4 py-2 text-[10px] uppercase tracking-widest font-bold hover:bg-[#C5A367] hover:text-white transition">
+                Members Portal
+            </a>
+
+        </div>
+
+        <!-- MOBILE BUTTON -->
+        <button id="menu-btn" class="xl:hidden z-[120] flex flex-col gap-1">
+            <div></div>
+            <div></div>
+            <div></div>
+        </button>
+
+        <!-- MOBILE SLIDER MENU -->
+        <div id="nav-links"
+            class="fixed top-0 right-0 h-screen w-[80%] max-w-[320px] bg-[#132419] z-[110] translate-x-full transition-transform duration-300 flex flex-col pt-28 px-8 gap-6 text-[12px] uppercase tracking-widest border-l border-[#C5A367]/30 xl:hidden">
+
+            <a href="/">Home</a>
+            <a href="/course">Course Guide</a>
+            <a href="/the-gauntlet">The Gauntlet</a>
+            <a href="/history">History</a>
+            <a href="/digital-museum">Digital Museum</a>
+            <a href="/hospitality">Hospitality & Events</a>
+            <a href="/rustic-eatery">Rustic Eatery</a>
+            <a href="/pro-shop">Pro Shop</a>
+            <a href="/visitors">Visitors</a>
+            <a href="/membership">Membership</a>
+
+            <div class="pt-6 border-t border-[#C5A367]/20 flex flex-col gap-4">
+                <a href="members-login.html" target="_blank"
+                    class="border border-[#C5A367] text-[#C5A367] px-5 py-3 text-center text-[10px] font-bold">
+                    iGolf App
+                </a>
+
+                <a href="login.html"
+                    class="border border-[#C5A367] text-[#C5A367] px-4 py-2 text-[10px] uppercase tracking-widest font-bold hover:bg-[#C5A367] hover:text-white transition">
+                    Members Portal
+                </a>
+            </div>
+        </div>
+
+    </nav>
 
   <section class="hero" aria-label="The Rustic Eatery">
     <div class="eyebrow">Dudley Golf Club · Food & Drink</div>
@@ -441,14 +558,50 @@
 
   <footer>Dudley Golf Club · The Rustic Eatery</footer>
 <script>
-function toggleDudleyMenu(button) {
-  const menu = document.getElementById('dudley-mobile');
-  const opening = menu.hidden;
-  menu.hidden = !opening;
-  button.setAttribute('aria-expanded', String(opening));
-  button.setAttribute('aria-label', opening ? 'Close navigation' : 'Open navigation');
-}
-</script>
+
+
+
+
+        function initMenu() {
+            const btn = document.getElementById("menu-btn");
+            const nav = document.getElementById("nav-links");
+
+            if (!btn || !nav) return;
+
+            function closeMenu() {
+                nav.classList.add("translate-x-full");
+                nav.classList.remove("translate-x-0");
+                document.body.style.overflow = "auto";
+            }
+
+            function openMenu() {
+                nav.classList.remove("translate-x-full");
+                nav.classList.add("translate-x-0");
+                document.body.style.overflow = "hidden";
+            }
+
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+                nav.classList.contains("translate-x-full") ? openMenu() : closeMenu();
+            });
+
+            document.querySelectorAll("#nav-links a").forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
+        }
+
+
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initMenu();
+
+
+
+        });
+    </script>
+<script src="/dgc-live-status.js" defer></script>
 </body>
 </html>
 

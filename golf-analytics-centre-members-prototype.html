@@ -56,14 +56,11 @@
     </div>
 
     <div class="flex gap-6">
-      <span id="weather">
-        Dudley: --°C
-      </span>
+      <span id="weather">Dudley: --&deg;C</span>
 
       <span>
         Course Status:
-        <span id="course-status" class="font-bold uppercase">
-        </span>
+        <span id="course-status" class="font-bold uppercase">STATUS UNKNOWN</span>
       </span>
     </div>
 
@@ -1969,137 +1966,11 @@
   </script>
 
   <script>
-     async function updateWeather() {
-       const weather =
-         document.getElementById("weather");
 
-       if (!weather) return;
 
-       try {
-         const response =
-           await fetch("/api/weather");
 
-         if (!response.ok) {
-           throw new Error(
-             "Weather fetch failed"
-           );
-         }
 
-         const data =
-           await response.json();
 
-         weather.textContent =
-           `Dudley: ${data.temp}°C`;
-
-       } catch (error) {
-         console.error(
-           "Could not fetch weather:",
-           error
-         );
-
-         weather.textContent =
-           "Dudley: --°C";
-       }
-     }
-
-     async function updateCourseStatus() {
-       const statusEl =
-         document.getElementById(
-           "course-status"
-         );
-
-       if (!statusEl) return;
-
-       try {
-         const response =
-           await fetch(
-             "/api/course-status"
-           );
-
-         if (!response.ok) {
-           throw new Error();
-         }
-
-         const data =
-           await response.json();
-
-         const statusMap = {
-           open: {
-             text: "🟢 COURSE OPEN",
-             className:
-               "font-bold uppercase text-green-400"
-           },
-
-           closed: {
-             text: "🔴 COURSE CLOSED",
-             className:
-               "font-bold uppercase text-red-400"
-           },
-
-           frost: {
-             text: "🟡 FROST DELAY",
-             className:
-               "font-bold uppercase text-yellow-400"
-           },
-
-           "temporary-greens": {
-             text: "🟠 TEMPORARY GREENS",
-             className:
-               "font-bold uppercase text-orange-400"
-           },
-
-           "preferred-lies": {
-             text: "🔵 PREFERRED LIES",
-             className:
-               "font-bold uppercase text-blue-400"
-           },
-
-           maintenance: {
-             text: "⚪ COURSE MAINTENANCE",
-             className:
-               "font-bold uppercase text-gray-300"
-           }
-         };
-
-         const currentStatus =
-           statusMap[data.status] ||
-           statusMap.closed;
-
-         statusEl.textContent =
-           currentStatus.text;
-
-         statusEl.className =
-           currentStatus.className;
-
-       } catch (error) {
-         statusEl.textContent =
-           "⚪ STATUS UNKNOWN";
-
-         statusEl.className =
-           "font-bold uppercase text-gray-400";
-       }
-     }
-
-     function updateClock() {
-       const clock =
-         document.getElementById(
-           "live-clock"
-         );
-
-       if (!clock) return;
-
-       const now = new Date();
-
-       clock.textContent =
-         now.toLocaleTimeString(
-           "en-GB",
-           {
-             hour: "2-digit",
-             minute: "2-digit",
-             second: "2-digit"
-           }
-         );
-     }
 
      function initMenu() {
        const btn =
@@ -2164,25 +2035,16 @@
            );
          });
      }
-     updateClock();
-     updateWeather();
-     updateCourseStatus();
+
+
+
      initMenu();
 
-     setInterval(
-       updateClock,
-       1000
-     );
 
-     setInterval(
-       updateCourseStatus,
-       60000
-     );
 
-     setInterval(
-       updateWeather,
-       600000
-     );
+
+
+
   </script>
   <button id="backToTop"
     class="fixed bottom-6 right-6 hidden bg-[#132419] text-white px-4 py-3 rounded-full shadow-lg hover:bg-[#C5A367] hover:text-[#132419] transition-all duration-300 z-50">
@@ -2376,6 +2238,7 @@
 
     setAnalyticsPrototypeView("member");
   </script>
+<script src="/dgc-live-status.js" defer></script>
 </body>
 
 </html>
